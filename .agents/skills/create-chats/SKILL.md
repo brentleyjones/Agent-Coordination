@@ -22,4 +22,6 @@ By default, start each new Git-backed chat in its own managed worktree (`environ
 
 Give each chat a descriptive title. In the brief, include its role, scope, expected outcome, relevant context and source links, applicable constraints and dependencies, and a verification step. Include the coordinating chat's link when there is one. Return the new chat's `codex://threads/<threadId>` link once it is ready.
 
-Route updates through the coordinator by default. When a straightforward handoff can go directly to a peer, the coordinator can specify the peer chat link and what to send in the brief. The sending chat needs explicit human authorization it can verify before calling `send_message_to_thread`. It can include the handoff in its result for the coordinator to read.
+Route updates through the coordinator by default. When a straightforward handoff can go directly to a peer, the coordinator can specify the peer chat link and what to send in the brief.
+
+Before calling `send_message_to_thread`, verify explicit human authorization for the destination. Record any standing grant in the sending chat with the destination chat link, authorized scope, and a reference to the user's original authorization. Reuse the grant for handoffs and follow-ups that match its destination and scope. The sending chat can include the handoff in its result for the coordinator to read.
