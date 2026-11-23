@@ -7,11 +7,10 @@ Prefer separate Codex chats via `create_thread` over subagents. The user can reo
 
 ## Choose the role and project
 
-Use `list_projects` to resolve the saved project ID before creating a project chat.
+Use `list_projects` to resolve the saved project ID before creating a project chat. The [coordinator role](../role/coordinator/SKILL.md) defines ownership and cross-project routing.
 
-- **Coordinator.** Default to the Agent Coordination project. Give it an outcome to plan and delegate, which can be scoped to a task or area. It owns dependencies, handoffs, and decisions across its workers. Default to `gpt-6.2-sol` with `thinking: max`, including for coordinators that also relay routine updates.
+- **Coordinator or sub-coordinator.** Default to the Agent Coordination project and `gpt-6.2-sol` with `thinking: max`, including for coordinators that also relay routine updates.
 - **Worker.** Create it in the project where the work belongs so it starts with the right working directory and repo guidance. Use a project-less chat for standalone work without a project. Default to `gpt-6.2-sol` with `thinking: xhigh`. Use `medium` for simple, prescriptive work with little judgment.
-- **Multiple projects.** Put one coordinator in charge of the overall outcome and create worker chats in each affected project. The coordinator plans the split and owns cross-project dependencies. Use the current coordinator if it already owns the outcome.
 
 Honor any model or reasoning effort the user specifies for the task.
 
@@ -21,6 +20,6 @@ By default, start each new Git-backed chat in its own managed worktree (`environ
 
 ## Brief and connect the chats
 
-Give each chat a descriptive title and a brief with its scope, relevant context, expected result, and how to verify it. Keep the `codex://threads/<threadId>` link in the coordinating chat once the worker or coordinator is ready.
+Give each chat a descriptive title. In the brief, include its role, scope, expected outcome, relevant context and source links, applicable constraints and dependencies, and a verification step. Include the coordinating chat's link when there is one. Return the new chat's `codex://threads/<threadId>` link once it is ready.
 
 Route updates through the coordinator by default. When a straightforward handoff can go directly to a peer, the coordinator can specify the peer chat link and what to send in the brief. The sending chat needs explicit human authorization it can verify before calling `send_message_to_thread`. It can include the handoff in its result for the coordinator to read.
