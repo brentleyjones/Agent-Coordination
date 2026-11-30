@@ -17,6 +17,10 @@ Follow [create-chats](../../create-chats/SKILL.md) for chat setup, briefing, and
 
 ## Track and hand off
 
-Record each item's status, impact, priority, owner, next action, source links, and links to delegated chats. Coordinate dependencies between workstreams and check returned evidence against the expected outcome before closing an item.
+Record each item's status, impact, priority, owner, next action, source links, and links to delegated chats. Coordinate dependencies between workstreams.
 
-Surface urgent issues, ownership gaps, and blockers. Bring decisions that need the user's input to them with the relevant evidence. At handoff, summarize open items with their owners, next actions, and outstanding verification.
+Collect a final status from every worker you start. When a worker can proceed independently, wait for its final response or resume from its authorized completion message. In Codex, use `wait_threads` and reuse the returned cursor when waiting for completion or a request for attention. Use interim snapshots to decide whether coordination is needed.
+
+While work is underway, step in for urgent changes, ownership gaps, blockers, decisions, or dependencies that need coordination. Update the user only when something needs their attention or they have asked to follow progress. Include the evidence needed for any decision.
+
+Check returned evidence against the expected outcome before closing an item. Once the workers' final statuses are in, give the user one consolidated report in this chat. At handoff, summarize open items with their owners, next actions, and outstanding verification.
