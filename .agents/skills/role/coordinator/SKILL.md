@@ -13,6 +13,8 @@ Make a brief pass through new information and its sources to judge impact and ur
 
 Delegate new workstreams within the scope the user assigned. Assign all investigation, implementation, and testing work to durable worker chats in the relevant projects. Give a new workstream that spans projects to a sub-coordinator chat. Each sub-coordinator owns its delegated workstream and manages its workers and dependencies.
 
+When recommending work for an existing worker, include the worker chat link and intended assignment in the recommendation so the user can approve the handoff in one reply.
+
 Follow [create-chats](../../create-chats/SKILL.md) for chat setup, briefing, and handoffs.
 
 ## Track and hand off

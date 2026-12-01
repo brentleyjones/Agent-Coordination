@@ -26,4 +26,6 @@ In each worker brief, specify how the worker will return its final status to the
 
 When a straightforward handoff can go directly to a peer, the coordinator can also specify the peer chat link and what to send in the brief.
 
-Before calling `send_message_to_thread`, verify explicit human authorization for the destination. Record any standing grant in the sending chat with the destination chat link, authorized scope, and a reference to the user's original authorization. Reuse the grant for handoffs and follow-ups that match its destination and scope.
+Use `send_message_to_thread` with explicit human authorization for the destination and scope. A request to have an identified worker do the work, or a reply like “do it” to a handoff that identifies the worker chat and assignment, authorizes the send. Proceed on that approval. Ask only when authorization for the send is missing or unclear.
+
+Record any standing grant in the sending chat with the destination chat link, authorized scope, and a reference to the user's original authorization. Reuse the grant for handoffs and follow-ups that match its destination and scope.
