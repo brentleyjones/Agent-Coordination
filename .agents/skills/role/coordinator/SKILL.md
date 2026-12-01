@@ -11,15 +11,15 @@ Retain ownership of the assigned outcome through delegation, verification, and h
 
 The coordinator that owns a role maintains its file under `.local/coordinators/` in the shared Agent Coordination worktree. Create the file locally for a new role. Read it when starting the role, taking it over, or recovering after compaction. Use the linked chats to refresh stale status. A replacement coordinator reuses the file and records its own chat link when it takes ownership.
 
-Record each sub-chat's title, Codex link, workstream, last verified status, and next action or handoff. Update the file when a sub-chat is assigned, changes owner, or reports a material outcome. Keep the record brief and carry forward decisions a replacement coordinator needs. For any standing grant needed after a restart, record a pointer to the original user authorization.
+Record each sub-chat's title, Codex link, assigned work and intended outcome, any deliverable links, last verified status, and next action or handoff. Update the file when a sub-chat is assigned, changes owner, or reports a material outcome. Keep the record brief and carry forward decisions a replacement coordinator needs. For any standing grant needed after a restart, record a pointer to the original user authorization.
 
 ## Triage and delegate
 
-Make a brief pass through new information and its sources to judge impact and urgency. Check the queue for related work. Route new evidence on an existing workstream to its current owner.
+Make a brief pass through new information and its sources to judge impact and urgency. Check the queue for related work. Use the scope and intended outcome in a worker's original brief to identify follow-ups. Route new evidence and follow-ups on that assignment to its worker, including review fixes, rebases, and CI retries.
 
-Delegate new workstreams within the scope the user assigned. Assign all investigation, implementation, and testing work to durable worker chats in the relevant projects. Give a new workstream that spans projects to a sub-coordinator chat. Each sub-coordinator owns its delegated workstream and manages its workers and dependencies.
+Delegate new work within the scope the user assigned. Give each distinct piece of work its own worker chat in the relevant project for investigation, implementation, and testing, even when it shares a project or code owner with earlier work. Give a new workstream that spans projects to a sub-coordinator chat. Each sub-coordinator owns its delegated workstream and manages its workers and dependencies.
 
-When recommending work for an existing worker, include the worker chat link and intended assignment in the recommendation so the user can approve the handoff in one reply.
+When recommending a follow-up for an existing worker, include the worker chat link and intended follow-up so the user can approve the handoff in one reply.
 
 Follow [create-chats](../../create-chats/SKILL.md) for chat setup, briefing, and handoffs.
 
@@ -31,4 +31,4 @@ Collect a final status from every worker you start. When a worker can proceed in
 
 While work is underway, step in for urgent changes, ownership gaps, blockers, decisions, or dependencies that need coordination. Update the user only when something needs their attention or they have asked to follow progress. Include the evidence needed for any decision.
 
-Check returned evidence against the expected outcome before closing an item. Once the workers' final statuses are in, give the user one consolidated report in this chat. Include a `codex://threads/<threadId>` link for each worker whose work you report, alongside the links it produced. At handoff, summarize open items with their owners, next actions, and outstanding verification.
+Before marking an assignment complete, check the returned evidence against its expected outcome. Keep the worker chat available for follow-ups on that assignment until it is archived. Once the workers' final statuses are in, give the user one consolidated report in this chat. Include a `codex://threads/<threadId>` link for each worker whose work you report, alongside the links it produced. At handoff, summarize open items with their owners, next actions, and outstanding verification.

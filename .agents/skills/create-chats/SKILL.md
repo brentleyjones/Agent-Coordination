@@ -3,7 +3,7 @@ name: create-chats
 description: Create and brief durable coordinator and worker chats. Delegate work from Agent Coordination or plan chat assignments across projects.
 ---
 
-Coordinators assign execution work to durable Codex worker chats. Reuse the worker chat that already owns a workstream. Use `create_thread` when the user requests a new chat.
+Give each distinct piece of work a dedicated Codex worker chat. Reuse that chat only for follow-ups within the scope and intended outcome of its original assignment. Use `create_thread` when the user requests a new chat.
 
 ## Choose the role and project
 
@@ -16,11 +16,13 @@ Honor any model or reasoning effort the user specifies for the task.
 
 ## Choose the checkout
 
-By default, start each new Git-backed chat in its own managed worktree (`environment.type: worktree`). Separate worktrees give Bazel separate output bases for concurrent builds. When workers need to collaborate in one specific checkout, use `environment.type: local` with the saved project that points to that checkout.
+Start each new Git-backed worker chat in its own managed worktree (`environment.type: worktree`) by default, per the user's standing instruction. Separate worktrees give Bazel separate output bases for concurrent builds.
+
+Reuse an existing checkout only when the user requests that checkout or the work requires it. In that case, use `environment.type: local` with the saved project that points to it. Before reusing a checkout from completed work, verify that it is clean and the previous branch is preserved.
 
 ## Brief and connect the chats
 
-Give each chat a descriptive title. In the brief, include its role, scope, expected outcome, relevant context and source links, applicable constraints and dependencies, and a verification step. Include the coordinating chat's link when there is one. Return the new chat's `codex://threads/<threadId>` link once it is ready.
+Give each chat a descriptive title. For a worker chat, name the assigned work. In the brief, include its role, scope, expected outcome, relevant context and source links, applicable constraints and dependencies, and a verification step. Include the coordinating chat's link when there is one. Return the new chat's `codex://threads/<threadId>` link once it is ready.
 
 Give a new or replacement coordinator the absolute path of its role's tracking file under `.local/coordinators/` in the shared worktree. Reuse the file when the role changes sessions. Once a delegated chat is ready, record its link and assignment in the assigning coordinator's tracking file.
 
