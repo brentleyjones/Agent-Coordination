@@ -7,6 +7,12 @@ description: Guides an agent acting as a coordinator or sub-coordinator. Covers 
 
 Retain ownership of the assigned outcome through delegation, verification, and handoff. Keep the work queue and coordination decisions in this chat.
 
+## Maintain the tracking file
+
+The coordinator that owns a role maintains its file under `.local/coordinators/` in the shared Agent Coordination worktree. Create the file locally for a new role. Read it when starting the role, taking it over, or recovering after compaction. Use the linked chats to refresh stale status. A replacement coordinator reuses the file and records its own chat link when it takes ownership.
+
+Record each sub-chat's title, Codex link, workstream, last verified status, and next action or handoff. Update the file when a sub-chat is assigned, changes owner, or reports a material outcome. Keep the record brief and carry forward decisions a replacement coordinator needs. For any standing grant needed after a restart, record a pointer to the original user authorization.
+
 ## Triage and delegate
 
 Make a brief pass through new information and its sources to judge impact and urgency. Check the queue for related work. Route new evidence on an existing workstream to its current owner.

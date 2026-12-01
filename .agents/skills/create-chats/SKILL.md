@@ -22,6 +22,8 @@ By default, start each new Git-backed chat in its own managed worktree (`environ
 
 Give each chat a descriptive title. In the brief, include its role, scope, expected outcome, relevant context and source links, applicable constraints and dependencies, and a verification step. Include the coordinating chat's link when there is one. Return the new chat's `codex://threads/<threadId>` link once it is ready.
 
+Give a new or replacement coordinator the absolute path of its role's tracking file under `.local/coordinators/` in the shared worktree. Reuse the file when the role changes sessions. Once a delegated chat is ready, record its link and assignment in the assigning coordinator's tracking file.
+
 In each worker brief, specify how the worker will return its final status to the assigning coordinator. When the work finishes or the worker reaches a blocker it cannot resolve, ask for the outcome, a link to the worker's own chat, any links the work produced, and any next action. Use the worker's final response as the default handoff. With the authorization described below, ask the worker to send one completion message to the coordinator.
 
 When a straightforward handoff can go directly to a peer, the coordinator can also specify the peer chat link and what to send in the brief.
