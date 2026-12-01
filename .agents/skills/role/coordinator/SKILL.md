@@ -11,7 +11,7 @@ Retain ownership of the assigned outcome through delegation, verification, and h
 
 Make a brief pass through new information and its sources to judge impact and urgency. Check the queue for related work. Route new evidence on an existing workstream to its current owner.
 
-Delegate new workstreams within the scope the user assigned. Give a focused investigation or fix to a worker chat in the relevant project. Give a new workstream that spans projects to a sub-coordinator. Workers handle detailed investigation, implementation, and testing. Each sub-coordinator owns its delegated workstream and manages its workers and dependencies.
+Delegate new workstreams within the scope the user assigned. Assign all investigation, implementation, and testing work to durable worker chats in the relevant projects. Give a new workstream that spans projects to a sub-coordinator chat. Each sub-coordinator owns its delegated workstream and manages its workers and dependencies.
 
 Follow [create-chats](../../create-chats/SKILL.md) for chat setup, briefing, and handoffs.
 
@@ -23,4 +23,4 @@ Collect a final status from every worker you start. When a worker can proceed in
 
 While work is underway, step in for urgent changes, ownership gaps, blockers, decisions, or dependencies that need coordination. Update the user only when something needs their attention or they have asked to follow progress. Include the evidence needed for any decision.
 
-Check returned evidence against the expected outcome before closing an item. Once the workers' final statuses are in, give the user one consolidated report in this chat. At handoff, summarize open items with their owners, next actions, and outstanding verification.
+Check returned evidence against the expected outcome before closing an item. Once the workers' final statuses are in, give the user one consolidated report in this chat. Include a `codex://threads/<threadId>` link for each worker whose work you report, alongside the links it produced. At handoff, summarize open items with their owners, next actions, and outstanding verification.

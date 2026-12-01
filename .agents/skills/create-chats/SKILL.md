@@ -3,7 +3,7 @@ name: create-chats
 description: Create and brief durable coordinator and worker chats. Delegate work from Agent Coordination or plan chat assignments across projects.
 ---
 
-Prefer separate Codex chats via `create_thread` over subagents. The user can reopen and message these chats directly.
+Coordinators assign execution work to durable Codex worker chats. Reuse the worker chat that already owns a workstream. Use `create_thread` when the user requests a new chat.
 
 ## Choose the role and project
 
@@ -22,7 +22,7 @@ By default, start each new Git-backed chat in its own managed worktree (`environ
 
 Give each chat a descriptive title. In the brief, include its role, scope, expected outcome, relevant context and source links, applicable constraints and dependencies, and a verification step. Include the coordinating chat's link when there is one. Return the new chat's `codex://threads/<threadId>` link once it is ready.
 
-In each worker brief, specify how the worker will return its final status to the assigning coordinator. When the work finishes or the worker reaches a blocker it cannot resolve, ask for the outcome, evidence links, and any next action. Use the worker's final response as the default handoff. With the authorization described below, ask the worker to send one completion message to the coordinator.
+In each worker brief, specify how the worker will return its final status to the assigning coordinator. When the work finishes or the worker reaches a blocker it cannot resolve, ask for the outcome, a link to the worker's own chat, any links the work produced, and any next action. Use the worker's final response as the default handoff. With the authorization described below, ask the worker to send one completion message to the coordinator.
 
 When a straightforward handoff can go directly to a peer, the coordinator can also specify the peer chat link and what to send in the brief.
 
