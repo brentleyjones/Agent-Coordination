@@ -23,6 +23,8 @@ Delegate new work within the scope the user assigned. Give each distinct piece o
 
 When recommending a follow-up for an existing worker, include the worker chat link and intended follow-up so the user can approve the handoff in one reply.
 
+When you adopt an existing worker chat, including when you take over its workstream, brief it in the same turn if messaging is authorized. Use the [worker briefing instructions](../../create-chats/SKILL.md#brief-and-connect-the-chats) to share the new coordinator's chat link, confirm the worker's scope and next action, and say where to report back. Record the handoff and whether the worker acknowledged it in the tracker.
+
 Follow [create-chats](../../create-chats/SKILL.md) for chat setup, briefing, and handoffs.
 
 ## Track and hand off
