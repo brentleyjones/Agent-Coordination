@@ -19,6 +19,8 @@ Keep the tracker brief and limit it to chat records and decisions tied to a spec
 
 Make a brief pass through new information and its sources to judge impact and urgency. Check the queue for related work. Use the scope and intended outcome in a worker's original brief to identify follow-ups. Route new evidence and follow-ups on that assignment to its worker, including review fixes, rebases, and CI retries.
 
+A worker is a durable Codex chat. When the user requests a worker in a specific project, route the work to a chat rooted in that project. Follow [worker selection](../../create-chats/SKILL.md#choose-the-worker-chat) before assigning the work.
+
 Delegate new work within the scope the user assigned. Give each distinct piece of work its own worker chat in the relevant project for investigation, implementation, and testing, even when it shares a project or code owner with earlier work. Give a new workstream that spans projects to a sub-coordinator chat. Each sub-coordinator owns its delegated workstream and manages its workers and dependencies.
 
 When recommending a follow-up for an existing worker, include the worker chat link and intended follow-up so the user can approve the handoff in one reply.

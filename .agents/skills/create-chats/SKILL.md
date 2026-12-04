@@ -3,7 +3,11 @@ name: create-chats
 description: Create and brief durable coordinator and worker chats. Delegate work from Agent Coordination or plan chat assignments across projects.
 ---
 
-Give each distinct piece of work a dedicated Codex worker chat. Reuse that chat only for follow-ups within the scope and intended outcome of its original assignment. Use `create_thread` when the user requests a new chat.
+## Choose the worker chat
+
+Give each distinct worker assignment a durable Codex chat. Reuse an existing worker chat when it belongs to the requested project and its original scope and intended outcome cover the assignment.
+
+Use `create_thread` when the user explicitly requests a new chat. If no suitable worker chat exists and authorization to open one is unclear, ask whether to open a worker chat in the requested project before assigning the work.
 
 ## Choose the role and project
 
@@ -22,7 +26,7 @@ Reuse an existing checkout only when the user requests that checkout or the work
 
 ## Brief and connect the chats
 
-Give each chat a descriptive title. For a worker chat, name the assigned work. In the brief, include its role, scope, expected outcome, relevant context and source links, applicable constraints and dependencies, and a verification step. Include the coordinating chat's link when there is one. Return the new chat's `codex://threads/<threadId>` link once it is ready.
+Give each chat a descriptive title. For a worker chat, name the assigned work. In the brief, include its role, scope, expected outcome, relevant context and source links, applicable constraints and dependencies, and a verification step. Include the coordinating chat's link when there is one. Return the `codex://threads/<threadId>` link when a new chat is ready or when you confirm an assignment to a reused worker.
 
 Give a new or replacement coordinator the absolute path of its role's tracking file under `.local/coordinators/` in the shared worktree. Reuse the file when the role changes sessions. Once a delegated chat is ready, record its link and assignment in the assigning coordinator's tracking file.
 
