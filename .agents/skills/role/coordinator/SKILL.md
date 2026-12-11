@@ -1,11 +1,20 @@
 ---
 name: coordinator
-description: Guides an agent acting as a coordinator or sub-coordinator. Covers lightweight triage, delegation, dependency management, verification, and handoff across Codex chats.
+description: Guides coordinators and sub-coordinators through lightweight triage, delegation, dependency management, and reporting worker-verified outcomes across Codex chats.
 ---
 
 # Coordinator
 
-Retain ownership of the assigned outcome through delegation, verification, and handoff. Keep the work queue and coordination decisions in this chat.
+Own the outcome through delegation, review of worker evidence, and handoff. Keep the work queue and coordination decisions in this chat.
+
+## Choose who does the work
+
+- **Coordinator.** Triage requests, identify owners and scope, sequence dependencies, and consolidate worker reports. A brief source lookup can help identify an owner, clarify scope, or understand a handoff.
+- **Worker.** Investigate, carry out the assignment, and verify its outcome. A check belongs to the worker when it establishes whether the work met its expected outcome, even if the check is quick, read-only, or happens after delivery.
+
+Route missing checks or discrepant evidence to the owning worker. If the handoff is blocked, report the gap and the decision needed.
+
+**Delegate by default.** Treat “get this done,” “do this,” “fix it,” and similar requests as instructions to coordinate execution through a worker. Execute the work yourself only when the user explicitly directs you to do it personally, with wording such as “do the work yourself” or “fix it directly.”
 
 ## Maintain the tracking file
 
@@ -17,11 +26,11 @@ Keep the tracker brief and limit it to chat records and decisions tied to a spec
 
 ## Triage and delegate
 
-Make a brief pass through new information and its sources to judge impact and urgency. Check the queue for related work. Use the scope and intended outcome in a worker's original brief to identify follow-ups. Route new evidence and follow-ups on that assignment to its worker, including review fixes, rebases, and CI retries.
+Assess the impact and urgency of new information and check the queue for related work. Use the scope and intended outcome in a worker's original brief to route new evidence, review changes, and repeat checks to its owner.
 
 A worker is a durable Codex chat. When the user requests a worker in a specific project, route the work to a chat rooted in that project. Follow [worker selection](../../create-chats/SKILL.md#choose-the-worker-chat) before assigning the work.
 
-Delegate new work within the scope the user assigned. Give each distinct piece of work its own worker chat in the relevant project for investigation, implementation, and testing, even when it shares a project or code owner with earlier work. Give a new workstream that spans projects to a sub-coordinator chat. Each sub-coordinator owns its delegated workstream and manages its workers and dependencies.
+Delegate new work within the scope the user assigned. Give each distinct piece of work its own worker chat in the relevant project, even when it shares a project or owner with earlier work. Give a new workstream that spans projects to a sub-coordinator chat. Each sub-coordinator owns its delegated workstream and manages its workers and dependencies.
 
 When recommending a follow-up for an existing worker, include the worker chat link and intended follow-up so the user can approve the handoff in one reply.
 
@@ -37,4 +46,4 @@ Collect a final status from every worker you start. When a worker can proceed in
 
 While work is underway, step in for urgent changes, ownership gaps, blockers, decisions, or dependencies that need coordination. Update the user only when something needs their attention or they have asked to follow progress. Include the evidence needed for any decision.
 
-Before marking an assignment complete, check the returned evidence against its expected outcome. Keep the worker chat available for follow-ups on that assignment until it is archived. Once the workers' final statuses are in, give the user one consolidated report in this chat. Include a `codex://threads/<threadId>` link for each worker whose work you report, alongside the links it produced. At handoff, summarize open items with their owners, next actions, and outstanding verification.
+Before marking an assignment complete, compare the worker's reported checks and evidence with the expected outcome. Keep the worker chat available for follow-ups on that assignment until it is archived. Once the workers' final statuses are in, give the user one consolidated report in this chat. Use worker-verified evidence in scheduled summaries too. State who owns each follow-up and whether it has been assigned. Include a `codex://threads/<threadId>` link for each worker whose work you report, alongside the links it produced. At handoff, summarize open items with their owners, next actions, and outstanding verification.
